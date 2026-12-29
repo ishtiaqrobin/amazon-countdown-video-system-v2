@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+import os,math
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageEnhance
+W,H,S,LW,LH=2560,1440,2,1280,720
+FB=os.path.expanduser('~/workspace/ref-design/demo/fonts/extras/ttf/Inter-Bold.ttf')
+FR=os.path.expanduser('~/workspace/ref-design/demo/fonts/extras/ttf/Inter-Regular.ttf')
+def font(s,b=True): return ImageFont.truetype(FB if b else FR,int(s*S))
+RD=ImageDraw.Draw
+class SD:
+    def __init__(s,im): s.d=RD(im)
+    def rounded_rectangle(s,box,radius=0,**kw):
+        if 'width' in kw: kw['width']=max(1,int(round(kw['width']*S)))
+        s.d.rounded_rectangle([v*S for v in box],radius=radius*S,**kw)
+    def ellipse(s,box,**kw): s.d.ellipse([v*S for v in box],**kw)
+    def polygon(s,pts,**kw): s.d.polygon([(x*S,y*S) for x,y in pts],**kw)
+    def text(s,xy,t,**kw): s.d.text((xy[0]*S,xy[1]*S),t,**kw)
+    def textlength(s,t,font=None): return s.d.textlength(t,font=font)/S
+def rr(d,box,r,**kw): d.rounded_rectangle(box,radius=r,**kw)
+def star(d,cx,cy,r,fill):
+    pts=[]
+    for i in range(10):
+        a=-math.pi/2+i*math.pi/5; rad=r if i%2==0 else r*0.45
+        pts.append((cx+rad*math.cos(a),cy+rad*math.sin(a)))
+    d.polygon(pts,fill=fill)
+def shadow(img,box,r=16,blur=14,alpha=110,off=8):
+    m=int((blur*3+4)*S)
+    x0,y0=int(box[0]*S)-m,int((box[1]+off)*S)-m
+    x1,y1=int(box[2]*S)+m,int((box[3]+off)*S)+m
+    s=Image.new('RGBA',(x1-x0,y1-y0),(0,0,0,0))
+    RD(s).rounded_rectangle([m,m,x1-x0-m,y1-y0-m],radius=r*S,fill=(0,0,0,alpha))
+    img.alpha_composite(s.filter(ImageFilter.GaussianBlur(blur*S)),(x0,y0))
+def grad_rr(img,box,r,c1,c2):
+    x0,y0,x1,y1=[int(v*S) for v in box]; w,h=x1-x0,y1-y0
+    xs=np.linspace(0,1,h); g=np.zeros((h,w,3),dtype=np.uint8)
+    for j in range(3): g[:,:,j]=(c1[j]+(c2[j]-c1[j])*xs).astype(np.uint8)[:,None]
+    m=Image.new('L',(w,h),0); RD(m).rounded_rectangle([0,0,w-1,h-1],radius=int(r*S),fill=255)
+    img.paste(Image.fromarray(g),(x0,y0),m)
+def blurred_bg(path,dark=0.5,blur=30):
+    im=Image.open(path).convert('RGB'); sc=max(W/im.width,H/im.height)
+    im=im.resize((int(im.width*sc)+1,int(im.height*sc)+1),Image.LANCZOS)
+    x,y=(im.width-W)//2,(im.height-H)//2
+    im=im.crop((x,y,x+W,y+H)).filter(ImageFilter.GaussianBlur(blur*S))
+    return ImageEnhance.Brightness(im).enhance(dark).convert('RGBA')
+def contain(path,bw,bh):
+    im=Image.open(path).convert('RGB'); s=min(bw*S/im.width,bh*S/im.height)
+    return im.resize((max(1,int(im.width*s)),max(1,int(im.height*s))),Image.LANCZOS)
+
+imgpath=os.path.expanduser('~/workspace/drive-queue/work/chef-knife-set/extracted/chef-knife-set/B0F3X91HKM/B0F3X91HKM_img_0.jpg')
+img=blurred_bg(imgpath); CY,CH=250,220
+rx,rw=165,215
+shadow(img,[rx,CY,rx+rw,CY+CH],22); grad_rr(img,[rx,CY,rx+rw,CY+CH],22,(150,60,245),(92,16,205))
+d=SD(img); rr(d,[rx,CY,rx+rw,CY+CH],22,outline=(255,255,255),width=3)
+rr(d,[rx+8,CY+8,rx+rw-8,CY+CH-8],16,outline=(255,255,255),width=1)
+cx=rx+rw/2; star(d,cx,CY+42,20,(255,211,77))
+d.text((cx,CY+118),'#4',font=font(62),fill='white',anchor='mm')
+d.text((cx,CY+CH-30),'COUNTDOWN',font=font(19),fill='white',anchor='mm')
+cx0,cw=405,710; shadow(img,[cx0,CY,cx0+cw,CY+CH],18); d=SD(img)
+rr(d,[cx0,CY,cx0+cw,CY+CH],18,fill=(13,18,32,245),outline=(124,80,220),width=2)
+pad,bw=20,180; rr(d,[cx0+pad,CY+pad,cx0+pad+bw,CY+pad+bw],16,fill=(255,255,255))
+th=contain(imgpath,bw-24,bw-24)
+img.paste(th,(int((cx0+pad)*S+(bw*S-th.width)//2),int((CY+pad)*S+(bw*S-th.height)//2)))
+d=SD(img); tx=cx0+pad+bw+26
+d.text((tx,CY+44),'UP NEXT  \u2022  BEST JAPANESE STYLE',font=font(19),fill=(61,185,232))
+d.text((tx,CY+80),'DRGSKL 6-Piece Knife Set',font=font(32),fill='white')
+d.text((tx,CY+120),'with Bag',font=font(32),fill='white')
+out=os.path.expanduser('~/workspace/your_files'); os.makedirs(out,exist_ok=True)
+clean=img.convert('RGB').resize((LW,LH),Image.LANCZOS); clean.save(os.path.join(out,'upnext-clean.png'))
+
+AF=ImageFont.truetype(FB,15); RED=(255,45,120); CYc=(0,230,230); YL=(255,210,0)
+def label(d,x,y,text,color=RED,anchor='lm'):
+    bb=d.textbbox((x,y),text,font=AF,anchor=anchor)
+    d.rounded_rectangle([bb[0]-6,bb[1]-3,bb[2]+6,bb[3]+3],radius=4,fill=(10,10,18),outline=color,width=1)
+    d.text((x,y),text,font=AF,fill='white',anchor=anchor)
+def hdim(d,x1,x2,y,text,color=RED,ly=None):
+    d.line([(x1,y),(x2,y)],fill=color,width=2)
+    for x in (x1,x2): d.line([(x,y-6),(x,y+6)],fill=color,width=2)
+    label(d,(x1+x2)/2,ly if ly is not None else y-14,text,color,'mm')
+def vdim(d,x,y1,y2,text,color=RED,lx=None,anchor='rm'):
+    d.line([(x,y1),(x,y2)],fill=color,width=2)
+    for y in (y1,y2): d.line([(x-6,y),(x+6,y)],fill=color,width=2)
+    label(d,lx if lx is not None else x-10,(y1+y2)/2,text,color,anchor)
+def leader(d,x1,y1,x2,y2,text,color=YL,anchor='mm'):
+    d.line([(x1,y1),(x2,y2)],fill=color,width=2); d.ellipse([x1-4,y1-4,x1+4,y1+4],fill=color)
+    label(d,x2,y2,text,color,anchor)
+im=clean.copy(); d=RD(im)
+hdim(d,165,380,215,'215'); hdim(d,405,1115,215,'710')
+hdim(d,380,405,235,'25',CYc,ly=235)
+vdim(d,130,250,470,'220')
+vdim(d,1150,250,470,'220',lx=1160,anchor='lm')
+hdim(d,0,165,505,'165',CYc); hdim(d,1115,1280,505,'165',CYc)
+vdim(d,640,0,250,'250 top',CYc,lx=650,anchor='lm')
+vdim(d,640,470,720,'250 bottom',CYc,lx=650,anchor='lm')
+hdim(d,425,605,255,'180',CYc,ly=255); vdim(d,615,270,450,'180',CYc,lx=625,anchor='lm')
+leader(d,425,360,330,540,'image pad 20 all sides',CYc)
+leader(d,515,282,515,580,'thumb max 156x156 · inner pad 12+',CYc)
+leader(d,166,266,130,120,'rank r22 · border white 3px',YL)
+leader(d,173,300,130,165,'inner line inset 8 · r16 · 1px',YL)
+leader(d,272,292,272,90,'star 40x40 #FFD34D · center y292',YL)
+leader(d,272,368,120,620,'#4 text 62 bold · center y368',YL)
+leader(d,272,440,300,665,'COUNTDOWN 19 bold · center y440',YL)
+leader(d,1114,266,1140,120,'card r18 · border 2px #7C50DC',YL)
+leader(d,631,300,900,90,'UP NEXT 19 bold #3DB9E8 · x631 y294',CYc)
+leader(d,631,345,900,140,'title 32 bold · lines y330/370 · gap 40',CYc)
+leader(d,605,360,631,360,'gap 26',CYc)
+label(d,640,695,'rank gradient #963CF5 \u2192 #5C10CD · card fill #0D1220 96% · shadow blur14 alpha110 off8',YL,'mm')
+im.save(os.path.join(out,'upnext-annotated.png'))
+print('DONE')

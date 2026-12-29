@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.mp4
+*.wav
+*.jpg
+*.png
+fonts/
+tts_cache/
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
