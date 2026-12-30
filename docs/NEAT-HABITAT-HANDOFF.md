@@ -8,6 +8,8 @@ script and audio rules. This file is only the operating sequence.
 2. For each product write the ~150-word six-part script (hook, spec,
    material/design, storage/use, who for/not, verdict) using facts only from
    products.json. Rating is shown on screen, never spoken. No price claims.
+   Verdict rule (2026-12-30): #5–#2 end on the product benefit, no
+   "our number X pick"; only #1 keeps "our number one pick for <year>".
 3. Write the category label and four feature-pill texts at script time, from
    products.json only.
 4. Adapt paths in `src/design-scripts/build_ziplock_final.py` (fonts, Kokoro

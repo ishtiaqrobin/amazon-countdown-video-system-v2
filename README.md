@@ -54,7 +54,12 @@ Per product: **~150 words, 55–65 s**, six parts, in this order:
 4. **Storage / use** — where it lives, how it is used, assembly.
 5. **Who it is for / who it is not for** — include one honest limitation
    (size, fit, requirement) taken from the data.
-6. **Verdict** — closing pick statement, **no price claims**.
+6. **Verdict** — closing statement, **no price claims**. For #5–#2 it ends
+   on the product's main benefit with **no "our number X pick"** (owner
+   decision 2026-12-30: the counter number is already spoken over the
+   UP NEXT card and shown on screen, so repeating it sounds robotic).
+   Only #1 keeps "our number one pick for <year>", so the top pick
+   stands apart.
 
 Hard rules:
 
@@ -82,8 +87,9 @@ Hard rules:
   products for your lifestyle. We've curated the top selections just for you."
 
 Full approved example: `examples/ziplock-final-script.txt`
-(842 words total, 156–167 words per product after the two owner-approved
-corrections: #2 full-set dimensions, #3 natural wording).
+(809 words segment voiceover, 150–158 words per product; updated
+2026-12-30 for the verdict rule above, counter numbers excluded as they
+are spoken over UP NEXT).
 
 ## Design specification (all values logical px in 1280×720)
 
@@ -346,3 +352,5 @@ Before running on another machine/channel:
 - UP NEXT counter voice (2026-12-30): number spoken as cards enter,
   whoosh 35%, card 1.5 s (#5–#2) / 2.0 s (#1), segment voice without
   "Number N:" prefix, product voice starts with the clip.
+- Verdict wording (2026-12-30): #5–#2 end on the benefit, no
+  "our number X pick"; only #1 keeps "our number one pick for <year>".
