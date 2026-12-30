@@ -354,3 +354,7 @@ Before running on another machine/channel:
   "Number N:" prefix, product voice starts with the clip.
 - Verdict wording (2026-12-30): #5–#2 end on the benefit, no
   "our number X pick"; only #1 keeps "our number one pick for <year>".
+
+## Render workers
+
+Other accounts building videos: read **WORKER.md** first (setup.sh, intro clip, ranking + clip rules, mandatory self_check.py). Do not improvise substitutes.

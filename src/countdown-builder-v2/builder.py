@@ -13,8 +13,9 @@ def _p(x):
     x=os.path.expanduser(x); return x if os.path.isabs(x) else os.path.join(SCRIPT_DIR,x)
 BASE=os.path.abspath(os.path.expanduser(ARGS.work))
 os.makedirs(BASE,exist_ok=True)
-FB=os.path.expanduser('~/workspace/ref-design/demo/fonts/extras/ttf/Inter-Bold.ttf')
-FR=os.path.expanduser('~/workspace/ref-design/demo/fonts/extras/ttf/Inter-Regular.ttf')
+_FD=os.environ.get('COUNTDOWN_FONT_DIR',os.path.expanduser('~/workspace/ref-design/demo/fonts/extras/ttf'))
+FB=os.path.join(_FD,'Inter-Bold.ttf')
+FR=os.path.join(_FD,'Inter-Regular.ttf')
 def font(s,b=True): return ImageFont.truetype(FB if b else FR,int(s*S))
 def tw(d,t,f): return d.textlength(t,font=f)
 def ease(x): x=max(0,min(1,x)); return 1-(1-x)**3
@@ -58,11 +59,11 @@ for p in PRODUCTS:
 
 # ---------- TTS ----------
 from kokoro_onnx import Kokoro
-md=os.path.expanduser('~/workspace/kokoro-models')
+md=os.environ.get('KOKORO_MODEL_DIR',os.path.expanduser('~/workspace/kokoro-models'))
 kok=Kokoro(os.path.join(md,'kokoro-v1.0.onnx'),os.path.join(md,'voices-v1.0.bin'))
 SR=24000
 import hashlib
-TTS_CACHE=os.path.expanduser('~/workspace/ref-design/demo/tts_cache'); os.makedirs(TTS_CACHE,exist_ok=True); os.makedirs(BASE,exist_ok=True)
+TTS_CACHE=os.environ.get('COUNTDOWN_TTS_CACHE',os.path.expanduser('~/workspace/ref-design/demo/tts_cache')); os.makedirs(TTS_CACHE,exist_ok=True); os.makedirs(BASE,exist_ok=True)
 def tts(text):
     key=hashlib.md5(text.encode()).hexdigest()
     path=os.path.join(TTS_CACHE,key+'.npy')
