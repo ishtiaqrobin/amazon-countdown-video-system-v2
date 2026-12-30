@@ -15,10 +15,15 @@ script and audio rules. This file is only the operating sequence.
    adapt".
 5. Apply the final timing on top of the reference builder: voiceover end =
    segment end; pill exit 700 ms each (all gone at 840 ms); 80 ms gap with
-   product only; UP NEXT cards together, arrive in 500 ms, with a random
-   xfade-family transition (slideright, slideleft, circleopen, diagtl,
-   vertopen, horizopen) starting at card start. Reference:
-   `upnext_timing_v3_render.py` + `build_upnext_trans_effects.py`.
+   product only; UP NEXT cards together, arrive in 500 ms, card stays 1.5 s
+   (#5-#2) / 2.0 s (#1), with a random xfade-family transition (slideright,
+   slideleft, circleopen, diagtl, vertopen, horizopen) starting at card
+   start. Counter voice "Number N." (/#1 "Number 1, our top pick.") starts
+   as the cards start entering, whoosh ducked to 35% under it; segment
+   voiceover starts with the product clip and has no "Number N:" prefix.
+   The production builder in `src/countdown-builder-v2/` already implements
+   all of this. Reference demos: `upnext_timing_v3_render.py` +
+   `build_upnext_trans_effects.py`.
 6. Pill backgrounds 90% opacity; #1 crown 46 px wide, 8 px down; intro card
    down 60 px/0.52 s then 150 ms soft crossfade to channel intro; no
    background music; sounds only feature-pill pop, UP NEXT whoosh,

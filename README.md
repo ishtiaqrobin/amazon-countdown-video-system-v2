@@ -34,7 +34,8 @@ same design without re-asking design questions.
    Neat Habitat must use its own — never reuse another channel's intro,
    affiliate tag, or data)
 3. Per product, countdown order:
-   - **UP NEXT card** (2.3 s)
+   - **UP NEXT card** (1.5 s for #5–#2, 2.0 s for #1; counter number
+     spoken over it)
    - **Product segment** (voiceover-driven, ~55–65 s)
 4. **Outro card**
 
@@ -42,8 +43,12 @@ same design without re-asking design questions.
 
 Per product: **~150 words, 55–65 s**, six parts, in this order:
 
-1. **Hook** — the problem and the solution (1 sentence, starts
-   "Number N: the …" / #1: "Number 1, our top pick: the …").
+1. **Hook** — the problem and the solution (1 sentence). The counter
+   number is **not** part of the segment voiceover: "Number N." (/#1
+   "Number 1, our top pick.") is spoken over the UP NEXT card as it starts
+   entering, and the segment voice starts directly with the product
+   ("The …") the moment the product clip starts. If a script line still
+   carries a "Number N:" prefix, the production builder strips it.
 2. **Spec** — what is included / key specifications (2 sentences).
 3. **Material / design** — from listed material and design only.
 4. **Storage / use** — where it lives, how it is used, assembly.
@@ -165,9 +170,13 @@ Final references: `build_upnext_v9.py`, `build_upnext_crown_down.py`,
   "4.3/5 Customer Rating".
 - Decorative lines: top purple `#6A1FF2`, bottom blue `#3D9BD6`, 4 px,
   travelling in opposite directions.
-- Card animation total 2.3 s; both cards **start together and arrive
-  together in 500 ms** (rank from left, product from right — the product card
-  travels further, so it moves faster; no 120 ms delay).
+- Card stays **1.5 s for #5–#2 and 2.0 s for #1** (approved 2026-12-30,
+  option 2 — #1's counter voice runs ~1.56 s, the others ~0.92–0.94 s, so
+  the pause after the number is ≈0.56–0.58 s / ≈0.44 s). Both cards
+  **start together and arrive together in 500 ms** (rank from left, product
+  from right — the product card travels further, so it moves faster; no
+  120 ms delay). The decorative top/bottom bars traverse the whole UP NEXT
+  duration, never sitting static at the end.
 
 ### Outro card
 
@@ -198,7 +207,7 @@ Final reference: `build_intro_outro_3d_v9.py`.
   codes, comparison charts and variant-conflict moments. A 1-frame
   placeholder "clip" is not a clip — fall back to image zoom.
 
-## Timing rules (final, 2026-12-29)
+## Timing rules (final, 2026-12-29; UP NEXT counter voice 2026-12-30)
 
 1. **Voiceover end = segment end.** Pill exit starts exactly as the
    voiceover ends — no gap before exit, no empty tail after it.
@@ -207,11 +216,16 @@ Final reference: `build_intro_outro_3d_v9.py`.
    840 ms). Entrance and exit use the same easing profile.
 3. **80 ms gap** after the last pill has fully left the screen: only the
    product is visible — no pills, no cards, no blur screen.
-4. **UP NEXT cards enter together, arrive in 500 ms.** The transition into
-   UP NEXT is a **random xfade-family effect** (same set as slot switches,
-   700 ms, eased), starting at card start (after the 80 ms gap). Whoosh
-   sounds at card start. Pills must be completely gone before cards appear —
-   never overlap pill exit with card entrance.
+4. **UP NEXT cards enter together, arrive in 500 ms; card stays 1.5 s
+   (#5–#2) / 2.0 s (#1).** The transition into UP NEXT is a **random
+   xfade-family effect** (same set as slot switches, 700 ms, eased),
+   starting at card start (after the 80 ms gap). **Counter voice** —
+   "Number N." / #1 "Number 1, our top pick." — starts the moment the cards
+   start entering; the whoosh plays at the same moment **ducked to 35 %
+   volume** so the number is clearly audible. Product voiceover then starts
+   the moment the product clip/segment starts, with no "Number N:" prefix.
+   Pills must be completely gone before cards appear — never overlap pill
+   exit with card entrance.
 5. Subscribe sequence: SUBSCRIBE pill enters ≈6.9 s before voiceover end;
    it **activates (SUBSCRIBED + bell + ding) 3–4 s before voiceover end**
    (implemented at −3.5 s).
@@ -231,7 +245,8 @@ effects for review), `build_upnext_timing_v3_base.py` (shared base it
   earlier low-level music).
 - Sounds only at three moments, soft and under/around the voice:
   1. feature-pill entry (soft pop),
-  2. UP NEXT / product-card start (whoosh),
+  2. UP NEXT / product-card start (whoosh at **35 % volume** under the
+     counter-number voice),
   3. subscribe activation (ding).
 - Silent: subscribe-pill entrance, CTA/description-link movement, image/clip
   switches.
@@ -260,6 +275,8 @@ docs/reference-video-breakdown-2026-12-27.md   original reference analysis
 examples/ziplock-final-script.txt          approved full script example
 examples/ziplock-final-chapters.txt        chapter list from that render
 src/design-scripts/                        all 79 design/build scripts
+src/countdown-builder-v2/                  production builder (builder.py + README)
+docs/NEAT-HABITAT-HANDOFF.md               operating sequence for Neat Habitat
 requirements.txt
 ```
 
@@ -312,7 +329,7 @@ Before running on another machine/channel:
   (whole-set vs per-piece), no repeated facts.
 - Loudness ≈ −16 LUFS.
 
-## Decisions log (owner, 2026-12-27 → 29)
+## Decisions log (owner, 2026-12-27 → 30)
 
 - Rating/review count shown (new system only), Best Price CTA kept,
   "best prices" outro wording kept as-is.
@@ -326,3 +343,6 @@ Before running on another machine/channel:
 - Script ≈150 words/product, six-part structure; category/feature pill text
   AI-written from `products.json` only.
 - Various niches again (not kitchen-only).
+- UP NEXT counter voice (2026-12-30): number spoken as cards enter,
+  whoosh 35%, card 1.5 s (#5–#2) / 2.0 s (#1), segment voice without
+  "Number N:" prefix, product voice starts with the clip.

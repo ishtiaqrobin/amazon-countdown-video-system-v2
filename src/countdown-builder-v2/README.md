@@ -1,0 +1,10 @@
+# Countdown Builder v2 (production, 2026-12-30)
+Old template retired by user order. Render:
+`~/workspace/kokoro-venv/bin/python ~/workspace/countdown-builder-v2/builder.py --script <project>/script-v2.json --work <project>/work-v2 --out ~/workspace/your_files/top-5-<slug>-2027.mp4`
+Outputs mp4 + work/timeline.json (chapters) + work/chapters.txt. 1280x720, CRF16, loudnorm -16.
+## script-v2.json schema
+{slug, channel_name, channel_intro (path), intro_lines:[line1,line2], intro_pill, intro_voice, outro_voice?, products:[{rank,name,cat,rating (number|string|null),count ("(1.3K+)" or ""),features:[4 short],lines:[6],images:[>=3 paths],clip (path|null),clip_windows:[[startSec],[startSec]]}]}
+Paths relative to script file or absolute/~.
+## Rules baked in
+Pill 90% opacity; rating shown pill+UP NEXT, never spoken; rating null => rating part omitted everywhere (old zips), never invented. No background music; sounds feature-pop/UP NEXT whoosh/subscribe ding only. Script ~150w/product 6 parts (Hook/spec/material/storage/who-for-not/verdict), no price claims, facts only products.json; cat+feature pill text AI-written at script time from products.json only, no repetition. Voiceover end = pill exit start; pill exit 700ms staggered (total 840ms), 80ms gap, random xfade 700ms into UP NEXT, both cards together 500ms, random xfade into segment; slot switches random xfade. Subscribe activates 3.5s before voiceover end. Crown 46px, 8px down. Intro card opaque rise, down 60px, 150ms crossfade to channel intro. Outro #2A7588 gradient, BEST PRICES stays. Supplier clip full-bleed if duration>2s (1-frame placeholders rejected -> image zoom).
+UP NEXT timing (approved 2026-12-30, option 2): card stays 1.5s for #5-#2 and 2.0s for #1. Counter number is spoken as the cards start entering ("Number N." / #1 "Number 1, our top pick." ~1.56s), whoosh ducked to 35% under that voice; segment voiceover starts the moment the product clip starts and carries NO "Number N:" prefix (builder strips it from lines[0] if present). Gap after counter voice ≈0.56-0.58s (#5-#2), ≈0.44s (#1). Decorative top/bottom bars traverse the whole UP NEXT duration (no static tail).
