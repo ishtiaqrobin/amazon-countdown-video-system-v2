@@ -358,3 +358,30 @@ Before running on another machine/channel:
 ## Render workers
 
 Other accounts building videos: read **WORKER.md** first (setup.sh, intro clip, ranking + clip rules, mandatory self_check.py). Do not improvise substitutes.
+
+## License
+
+The code and documentation in this repository are released under the
+[MIT License](LICENSE) — you may use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the software, subject to the
+conditions in the LICENSE file (keep the copyright and permission notices).
+
+Third-party material is **not** covered by the MIT License and remains the
+property of its respective owners, including:
+
+- Product names, brand names, and trademarks mentioned in example scripts
+  and documentation (for example "Ziplock" and "Amazon") — these are used
+  only to describe the example videos this system was built for.
+- Product images, supplier clips, channel intro clips, logos, and any other
+  media you feed into the pipeline. None of those assets are included in
+  this repository; supply your own and make sure you have the rights to use
+  them.
+- Third-party tools and models the pipeline depends on but does not bundle,
+  such as the Inter font, Kokoro TTS models, ffmpeg, and Python packages —
+  each is governed by its own license.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md)
+for setup, the mandatory self-check, and PR expectations, and
+[SECURITY.md](SECURITY.md) for reporting vulnerabilities.
