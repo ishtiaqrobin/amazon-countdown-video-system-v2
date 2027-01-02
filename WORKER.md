@@ -82,6 +82,12 @@ Schema: see `src/countdown-builder-v2/README.md`. Rules:
   Only #1: "our number one pick for 2027".
 - Category + 4 feature pills: short, written from products.json only.
 - intro_lines: 2 lines, title case; channel_name as given in the task.
+- intro_voice MUST end verbatim: "Discover the best products for your
+  lifestyle. We've curated the top selections just for you." — that is the
+  fixed intro-card text; NEVER paraphrase it (e.g. "Top selections, curated
+  just for you" is wrong). outro_voice verbatim: "Thanks for watching!
+  Check the links in description for more details and best prices."
+  Builder also enforces both, and self_check.py FAILs on any mismatch.
 
 ## 7. Build
 

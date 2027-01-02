@@ -76,8 +76,16 @@ def save_wav(path,a,sr=SR):
         w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr)
         w.writeframes((a*32767).astype(np.int16).tobytes())
 
-intro_voice=tts(CFG['intro_voice'])
-outro_voice=tts(CFG.get('outro_voice','Thanks for watching! Check the links in description for more details and best prices.'))
+# Card text is fixed in draw_intro_card/draw_outro_card, so the voice must
+# read it verbatim — never a paraphrase from script-v2.json (2027-01-02 fix:
+# scripts said "Top selections, curated just for you" while the card reads
+# "We've curated the top selections just for you").
+INTRO_SUBTITLE="Discover the best products for your lifestyle. We've curated the top selections just for you."
+def normalize_intro_voice(text):
+    head=re.split(r'Discover the best products',text,flags=re.I)[0].strip()
+    return (head+' '+INTRO_SUBTITLE).strip() if head else INTRO_SUBTITLE
+intro_voice=tts(normalize_intro_voice(CFG['intro_voice']))
+outro_voice=tts('Thanks for watching! Check the links in description for more details and best prices.')
 def strip_number_prefix(text):
     # Approved 2026-12-30: counter number is spoken over the UP NEXT card,
     # so the segment voiceover must not repeat "Number N:".

@@ -16,6 +16,12 @@ check('resolution 1280x720', (v['width'],v['height'])==(1280,720), f"{v['width']
 check('duration 4:30-7:30', 270 <= dur <= 450, f'{dur:.1f}s')
 check('audio stream', any(s['codec_type']=='audio' for s in probe['streams']))
 cfg = json.load(open(a.script)); prods = cfg['products']
+# Intro/outro voice must read the fixed card text verbatim (2027-01-02 fix).
+check('intro voice = card text verbatim', cfg.get('intro_voice','').strip().endswith(
+    "Discover the best products for your lifestyle. We've curated the top selections just for you."))
+check('outro voice = card text verbatim', cfg.get('outro_voice',
+    'Thanks for watching! Check the links in description for more details and best prices.').strip() ==
+    'Thanks for watching! Check the links in description for more details and best prices.')
 check('product count 3-6', 3 <= len(prods) <= 6, str(len(prods)))
 check('ranks countdown', [p['rank'] for p in prods]==list(range(len(prods),0,-1)))
 for p in prods:
